@@ -187,7 +187,63 @@ section h3 {
   margin-top: auto;
   padding-top: 10px;
   display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+
+/* Share buttons */
+.share-buttons {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 4px;
+}
+
+.share-label {
+  font-size: 0.75rem;
+  color: var(--text-secondary);
+}
+
+.share-button {
+  background: none;
+  border: 1px solid var(--border);
+  border-radius: 50%;
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  cursor: pointer;
+  font-size: 0.75rem;
+  font-weight: bold;
+  display: flex;
+  align-items: center;
   justify-content: center;
+  transition: background-color 0.2s, border-color 0.2s, color 0.2s;
+  color: var(--text-secondary);
+}
+
+.share-twitter:hover {
+  background-color: #000;
+  border-color: #000;
+  color: #fff;
+}
+
+.share-facebook:hover {
+  background-color: #1877f2;
+  border-color: #1877f2;
+  color: #fff;
+}
+
+.share-copy:hover {
+  background-color: var(--primary);
+  border-color: var(--primary);
+  color: #fff;
+}
+
+.share-copied {
+  background-color: var(--success) !important;
+  border-color: var(--success) !important;
+  color: #fff !important;
 }
 
 /* Activity Tag */

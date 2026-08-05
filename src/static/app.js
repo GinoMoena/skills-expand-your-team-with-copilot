@@ -568,6 +568,21 @@ document.addEventListener("DOMContentLoaded", () => {
           </div>
         `
         }
+        <div class="share-buttons">
+          <span class="share-label">Share:</span>
+          <button class="share-button share-twitter tooltip" data-activity="${name}" aria-label="Share on X (Twitter)">
+            𝕏
+            <span class="tooltip-text">Share on X (Twitter)</span>
+          </button>
+          <button class="share-button share-facebook tooltip" data-activity="${name}" aria-label="Share on Facebook">
+            f
+            <span class="tooltip-text">Share on Facebook</span>
+          </button>
+          <button class="share-button share-copy tooltip" data-activity="${name}" aria-label="Copy link">
+            🔗
+            <span class="tooltip-text">Copy link</span>
+          </button>
+        </div>
       </div>
     `;
 
@@ -587,7 +602,54 @@ document.addEventListener("DOMContentLoaded", () => {
       }
     }
 
+    // Add click handlers for share buttons
+    activityCard.querySelectorAll(".share-button").forEach((btn) => {
+      btn.addEventListener("click", (e) => {
+        e.stopPropagation();
+        handleShare(btn, name, details);
+      });
+    });
+
     activitiesList.appendChild(activityCard);
+  }
+
+  // Build a shareable URL for an activity
+  function buildActivityUrl(activityName) {
+    const url = new URL(window.location.href.split("?")[0]);
+    url.searchParams.set("activity", activityName);
+    return url.toString();
+  }
+
+  // Handle share button clicks
+  function handleShare(button, name, details) {
+    const activityUrl = buildActivityUrl(name);
+    const text = `Check out "${name}" at Mergington High School! ${details.description}`;
+
+    if (button.classList.contains("share-twitter")) {
+      const twitterUrl = `https://twitter.com/intent/tweet?text=${encodeURIComponent(text)}&url=${encodeURIComponent(activityUrl)}`;
+      window.open(twitterUrl, "_blank", "noopener,noreferrer,width=550,height=450");
+    } else if (button.classList.contains("share-facebook")) {
+      const facebookUrl = `https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(activityUrl)}&quote=${encodeURIComponent(text)}`;
+      window.open(facebookUrl, "_blank", "noopener,noreferrer,width=550,height=450");
+    } else if (button.classList.contains("share-copy")) {
+      navigator.clipboard.writeText(activityUrl).then(() => {
+        const originalContent = button.innerHTML;
+        button.textContent = "✓";
+        button.classList.add("share-copied");
+        setTimeout(() => {
+          button.innerHTML = originalContent;
+          button.classList.remove("share-copied");
+        }, 2000);
+      }).catch(() => {
+        // Fallback for browsers without clipboard API
+        const tempInput = document.createElement("input");
+        tempInput.value = activityUrl;
+        document.body.appendChild(tempInput);
+        tempInput.select();
+        document.execCommand("copy");
+        document.body.removeChild(tempInput);
+      });
+    }
   }
 
   // Event listeners for search and filter
